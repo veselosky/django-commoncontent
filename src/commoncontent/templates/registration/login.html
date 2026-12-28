@@ -2,7 +2,7 @@
 {% load commoncontent %}
 {% block extra_head %}
   <style>
-    main {
+    .login-container {
       display: flex;
       align-items: center;
       padding-top: 40px;
@@ -33,7 +33,7 @@
   </style>
 {% endblock extra_head %}
 {% block content %}
-  <main class="container text-center">
+  <section class="container text-center login-container">
     <div class="form-signin w-100 m-auto">
       {% comment %} TODO Use bootstrap classes in error display {% endcomment %}
       {% if form.errors %}<p class="text-danger">Your username and password didn't match. Please try again.</p>{% endif %}
@@ -66,5 +66,5 @@
         <a href="{% url 'password_reset' %}">Forgot password?</a>
       </p>
     </div>
-  </main>
+  </section>
 {% endblock content %}

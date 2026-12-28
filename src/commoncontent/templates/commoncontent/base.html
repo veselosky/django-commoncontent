@@ -42,24 +42,27 @@
   <body class="{% block body_class %}{% endblock body_class %}">
     {% block header %}
       <header class="page_header {{ bootstrap_container_class }}">
+        <a class="visually-hidden-focusable" href="#main-content">{% trans "Skip to main content" %}</a>
         {% include header_template|default:"commoncontent/blocks/header_simple.html" %}
       </header>
     {% endblock header %}
-    {% block precontent %}
-      <div class="precontent {{ bootstrap_container_class }}">
-        {% include precontent_template|default:"commoncontent/blocks/empty.html" %}
-      </div>
-    {% endblock precontent %}
-    {% block content %}
-      <main role="main" class="{{ bootstrap_container_class }}">
-        {% include content_template|default:"commoncontent/blocks/article_text.html" %}
-      </main>
-    {% endblock content %}
-    {% block postcontent %}
-      <div class="postcontent {{ bootstrap_container_class }}">
-        {% include postcontent_template|default:"commoncontent/blocks/empty.html" %}
-      </div>
-    {% endblock postcontent %}
+    <main id="main-content" tabindex="-1">
+      {% block precontent %}
+        <section class="precontent {{ bootstrap_container_class }}">
+          {% include precontent_template|default:"commoncontent/blocks/empty.html" %}
+        </section>
+      {% endblock precontent %}
+      {% block content %}
+        <section class="{{ bootstrap_container_class }}">
+          {% include content_template|default:"commoncontent/blocks/article_text.html" %}
+        </section>
+      {% endblock content %}
+      {% block postcontent %}
+        <section class="postcontent {{ bootstrap_container_class }}">
+          {% include postcontent_template|default:"commoncontent/blocks/empty.html" %}
+        </section>
+      {% endblock postcontent %}
+    </main>
     {% block footer %}
       <footer class="page_footer {{ bootstrap_container_class }}">
         {% include footer_template|default:"commoncontent/blocks/footer_simple.html" %}

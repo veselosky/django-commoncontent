@@ -1,6 +1,29 @@
 from django.core.paginator import Paginator
 from django.template import loader
 from django.test import TestCase
+from django.urls import reverse
+
+
+class TestSkipLink(TestCase):
+    def test_skip_link_targets_all_content(self):
+        for view in ("home_page", "login"):
+            with self.subTest(view=view):
+                response = self.client.get(reverse(view))
+                self.assertContains(
+                    response,
+                    '<a class="visually-hidden-focusable" href="#main-content">'
+                    "Skip to main content</a>",
+                    html=True,
+                )
+                page = response.content.decode()
+                self.assertLess(
+                    page.index('href="#main-content"'), page.index('href="/"')
+                )
+                self.assertEqual(page.count("<main"), 1)
+                start = page.index('<main id="main-content" tabindex="-1">')
+                main = page[start : page.index("</main>")]
+                self.assertIn('class="precontent', main)
+                self.assertIn('class="postcontent', main)
 
 
 class TestPaginationTemplate(TestCase):
